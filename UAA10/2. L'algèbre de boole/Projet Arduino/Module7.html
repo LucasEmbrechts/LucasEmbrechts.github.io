@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 7 – Tester et dépanner</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arduino.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="surtitre">Projet afficheur 7 segments · Arduino · Module 7 / 8</div>
+<h1>Tester et dépanner</h1>
+<p>Durée estimée : 45 à 70 min (séance de 90 minutes) · travail en groupe</p>
+<nav class="modules"><a href="Module1.html">Module 1</a><a href="Module2.html">Module 2</a><a href="Module3.html">Module 3</a><a href="Module4.html">Module 4</a><a href="Module5.html">Module 5</a><a href="Module6.html">Module 6</a><a href="Module7.html" class="actif">Module 7</a><a href="Module8.html">Module 8</a></nav>
+</div></header>
+<main class="wrap">
+<div class="infos"><div class="carte"><h2>🎯 Objectifs</h2><ul><li>tester méthodiquement les 16 positions du DIP switch</li><li>trouver la cause d’un affichage faux et la corriger</li></ul></div><div class="carte"><h2>🧰 Matériel</h2><ul><li>votre montage complet et votre programme du module 6</li><li>votre dossier (table de vérité)</li></ul></div></div>
+<section class="carte"><h2><span class="num">1</span>Tester les 16 positions</h2>
+<p>Testez les positions <b>dans l’ordre</b>, de 0000 à 1111, et notez le résultat sur la fiche-réponse. Pour chaque
+position, comparez le symbole affiché avec le symbole attendu : <b>0 1 2 3 4 5 6 7 8 9 A b C d E F</b>.</p>
+<div class="encadre astuce"><p>Rappel : interrupteur 1 = w (bit de poids fort), interrupteur 4 = z (bit de poids faible). Sur la breadboard, l’interrupteur 1 est en haut, et ON est à droite.</p></div><div class="encadre fiche"><p><b>Q1.</b> Grille de test (ON = 1, OFF = 0).</p></div></section><section class="carte"><h2><span class="num">2</span>Trouver l’erreur</h2>
+<table>
+<tr><th>Ce que vous observez</th><th>Cause probable</th></tr>
+<tr><td>Rien ne s’allume</td><td>commun de l’afficheur non relié au GND, câble USB, programme non téléversé</td></tr>
+<tr><td>Un segment ne s’allume jamais</td><td>câblage de ce segment (fil, résistance dans une seule rangée, patte mal enfoncée) ou broche oubliée dans <code>pinMode</code></td></tr>
+<tr><td>Un segment est toujours allumé</td><td>son équation, ou deux fils qui se touchent</td></tr>
+<tr><td>Deux segments sont échangés (par exemple B et F)</td><td>deux fils inversés, ou deux équations échangées</td></tr>
+<tr><td>Tout est faux, mais la position 1111 affiche « 0 » et 0000 affiche « F »</td><td>lecture des interrupteurs non inversée : il manque le <code>!</code></td></tr>
+<tr><td>Les segments allumés et éteints sont échangés</td><td>sorties inversées : l’afficheur est à cathode commune, les équations s’écrivent telles quelles</td></tr>
+<tr><td>Un seul segment est faux pour quelques positions</td><td>un regroupement de Karnaugh ou une erreur de recopie dans l’équation de ce segment</td></tr>
+</table>
+<p>Pour un segment faux, comparez sa colonne dans la table de vérité, sa table de Karnaugh, l’équation du dossier et
+la ligne du programme : l’erreur se trouve forcément à l’une de ces étapes. Si l’équation du dossier est fausse,
+corrigez-la <b>aussi</b> dans le dossier et dans le circuit Logisim.</p>
+<div class="encadre fiche"><p><b>Q2.</b> Décrivez chaque erreur trouvée : ce que vous avez observé, sa cause et la correction apportée.</p></div><div class="encadre resultat"><p>Les 16 positions affichent le bon symbole.</p></div></section>
+<section class="carte"><h2><span class="num">✓</span>Fin du module</h2><div class="encadre rendre"><ul><li>la <a href="Module7_Fiche.pdf" target="_blank">fiche-réponse du module 7</a>, complétée à la main (une fiche par groupe) ;</li><li>le programme <code>7Segments_Noms (version corrigée)</code> : déposez le fichier <code>.ino</code> sur Classroom ;</li></ul></div><div class="encadre bonus"><p>Comparez votre programme avec votre circuit Logisim : placez les interrupteurs de Logisim et le DIP switch
+sur les mêmes positions pour quelques valeurs. Les deux doivent afficher le même symbole. Si ce n’est pas le cas,
+cherchez lequel des deux contient l’erreur.</p></div></section>
+<div class="pied"><a class="btn contour" href="Module6.html">← Module 6</a><a class="btn contour" href="Module7.pdf" target="_blank">Version PDF</a><a class="btn contour" href="Module7_Fiche.pdf" target="_blank">Fiche-réponse (PDF)</a><a class="btn" href="Module8.html">Module 8 →</a></div>
+
+</main>
+</body>
+</html>

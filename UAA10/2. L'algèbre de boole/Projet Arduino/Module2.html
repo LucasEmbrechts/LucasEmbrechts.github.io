@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2 – La breadboard et le bouton-poussoir</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arduino.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="surtitre">Projet afficheur 7 segments · Arduino · Module 2 / 8</div>
+<h1>La breadboard et le bouton-poussoir</h1>
+<p>Durée estimée : 50 à 70 min (séance de 90 minutes) · travail en groupe</p>
+<nav class="modules"><a href="Module1.html">Module 1</a><a href="Module2.html" class="actif">Module 2</a><a href="Module3.html">Module 3</a><a href="Module4.html">Module 4</a><a href="Module5.html">Module 5</a><a href="Module6.html">Module 6</a><a href="Module7.html">Module 7</a><a href="Module8.html">Module 8</a></nav>
+</div></header>
+<main class="wrap">
+<div class="infos"><div class="carte"><h2>🎯 Objectifs</h2><ul><li>savoir quels trous de la breadboard sont reliés entre eux</li><li>brancher un bouton-poussoir et le lire avec <code>digitalRead</code></li><li>comprendre le rôle de <code>INPUT_PULLUP</code></li><li>afficher des valeurs dans le moniteur série</li></ul></div><div class="carte"><h2>🧰 Matériel</h2><ul><li>le kit (carte, câble USB, breadboard, fils)</li><li>un bouton-poussoir du kit</li></ul></div></div>
+<section class="carte"><h2><span class="num">1</span>La breadboard</h2>
+<p>La breadboard permet de réaliser un montage sans soudure : on enfonce les pattes des composants et les fils dans
+les trous. Tenez-la verticalement, les numéros de lignes (1 à 30) sur le côté. De gauche à droite, on trouve :
+une colonne <b>+</b>, une colonne <b>−</b>, les colonnes <b>a à e</b>, la rainure centrale, les colonnes <b>f à j</b>,
+puis à nouveau une colonne <b>+</b> et une colonne <b>−</b>.</p>
+<figure><img src="img/breadboard_interieur.jpg" alt="Sous la breadboard : des lamelles métalliques relient certains trous" style="max-width:420px;width:100%"><figcaption>Sous la breadboard : des lamelles métalliques relient certains trous</figcaption></figure><figure><img src="img/bb_zones.png" alt="Les trous reliés entre eux" style="max-width:620px;width:100%"><figcaption>Les trous reliés entre eux</figcaption></figure>
+<ul>
+<li>Sur une même ligne, les 5 trous <b>a à e</b> sont reliés entre eux. Les 5 trous <b>f à j</b> aussi, mais ils ne
+sont <b>pas</b> reliés aux trous a à e : la rainure les sépare.</li>
+<li>Chaque colonne <b>+</b> et chaque colonne <b>−</b> est reliée sur toute sa longueur. On les appelle les
+« rails » : on y branche le 5 V ou le GND pour les distribuer facilement.</li>
+<li>Les colonnes + et − de gauche ne sont pas reliées à celles de droite.</li>
+</ul>
+<div class="encadre fiche"><p><b>Q1.</b> Un fil est branché dans le trou c7. Citez tous les trous reliés à c7. Le trou g7 est-il relié à c7 ?</p></div></section><section class="carte"><h2><span class="num">2</span>Brancher le bouton-poussoir</h2>
+<p>Prenez un bouton-poussoir du kit (<b>pas</b> le bouton RESET de la carte !) et placez-le <b>à cheval sur la
+rainure centrale</b>, ses pattes dans les colonnes e et f.</p>
+<figure><img src="img/bouton_bb.png" alt="Le bouton-poussoir branché entre D2 et le GND" style="max-width:620px;width:100%"><figcaption>Le bouton-poussoir branché entre D2 et le GND</figcaption></figure>
+<ul>
+<li>Les 4 pattes du bouton sont reliées deux par deux à l’intérieur. En utilisant deux pattes <b>en diagonale</b>,
+on est sûr que le bouton ne relie les deux fils que lorsqu’il est enfoncé.</li>
+<li>Un fil relie la ligne de la patte en haut à gauche (ici a4) à la broche <b>D2</b>.</li>
+<li>Un fil relie la ligne de la patte en bas à droite (ici j6) au rail <b>−</b> de droite ; un autre fil relie ce rail
+à une broche <b>GND</b> de la carte.</li>
+<li>Aucun fil ne va au 5 V.</li>
+</ul>
+<div class="encadre attention"><p>Débranchez toujours le câble USB avant de modifier le câblage.</p></div></section><section class="carte"><h2><span class="num">3</span>Lire le bouton dans le moniteur série</h2>
+<p>Le <b>moniteur série</b> affiche sur l’ordinateur des messages envoyés par la carte. C’est l’outil idéal pour voir ce
+que lit une broche. Téléversez ce programme (<code>M2_LireBouton</code>), puis ouvrez <b>Outils → Moniteur série</b>
+(vitesse : 9600 bauds).</p>
+<pre>const int BOUTON = 2;
+
+void setup() {
+  pinMode(BOUTON, INPUT_PULLUP);
+  Serial.begin(9600);          // démarre la communication avec l'ordinateur
+}
+
+void loop() {
+  int etat = digitalRead(BOUTON);   // lit la broche : HIGH (1) ou LOW (0)
+  Serial.println(etat);            // affiche la valeur puis passe à la ligne
+  delay(200);
+}</pre><div class="encadre fiche"><p><b>Q2.</b> Quelle valeur le moniteur série affiche-t-il bouton relâché ? Bouton enfoncé ?</p></div><h3>Pourquoi INPUT_PULLUP ?</h3>
+<p>Avec <code>INPUT_PULLUP</code>, l’Arduino active une résistance interne qui relie la broche au 5 V :</p>
+<figure><img src="img/pullup.png" alt="Interrupteur ouvert : la broche lit HIGH. Interrupteur fermé : la broche est reliée au GND et lit LOW." style="max-width:640px;width:100%"><figcaption>Interrupteur ouvert : la broche lit HIGH. Interrupteur fermé : la broche est reliée au GND et lit LOW.</figcaption></figure>
+<ul>
+<li>bouton relâché : rien ne relie la broche au GND, la résistance interne la « tire » vers le 5 V : elle lit <code>HIGH</code> (1) ;</li>
+<li>bouton enfoncé : le bouton relie la broche au GND : elle lit <code>LOW</code> (0).</li>
+</ul>
+<div class="encadre fiche"><p><b>Q3.</b> Remplacez <code>INPUT_PULLUP</code> par <code>INPUT</code> et téléversez. Qu’affiche le moniteur série bouton relâché ? Expliquez.</p></div></section><section class="carte"><h2><span class="num">4</span>Commander la LED avec le bouton</h2>
+<p>Ce programme (<code>M2_BoutonLED</code>) allume la LED L tant que l’on appuie sur le bouton :</p>
+<pre>const int BOUTON = 2;
+const int LED = 13;
+
+void setup() {
+  pinMode(BOUTON, INPUT_PULLUP);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  if (digitalRead(BOUTON) == LOW) {   // bouton enfoncé
+    digitalWrite(LED, HIGH);
+  } else {
+    digitalWrite(LED, LOW);
+  }
+}</pre>
+<p>Comme <code>HIGH</code> vaut 1 et <code>LOW</code> vaut 0, on peut ranger une lecture dans une variable de type
+<code>bool</code> et donner un <code>bool</code> à <code>digitalWrite</code>. L’opérateur <code>!</code> (NON) inverse
+une valeur. Le même programme peut donc s’écrire sans <code>if</code> :</p>
+<pre>void loop() {
+  bool enfonce = !digitalRead(BOUTON);   // 1 quand le bouton est enfoncé
+  digitalWrite(LED, enfonce);
+}</pre><div class="encadre fiche"><p><b>Q4.</b> Que vaut <code>!digitalRead(BOUTON)</code> quand le bouton est enfoncé ? Quand il est relâché ?</p></div><h3>À vous</h3>
+<p>Écrivez un programme <code>M2_Inverse</code> dans lequel la LED L est <b>allumée quand le bouton est relâché</b> et
+éteinte quand il est enfoncé, et qui affiche « relache » ou « enfonce » dans le moniteur série. N’utilisez pas de
+<code>if</code> pour commander la LED.</p>
+<div class="encadre resultat"><p>La LED L est allumée bouton relâché, éteinte bouton enfoncé, et le moniteur série affiche l’état du bouton.</p></div><div class="encadre fiche"><p><b>Q5.</b> Recopiez la fonction <code>loop()</code> de votre programme <code>M2_Inverse</code>.</p></div></section>
+<section class="carte"><h2><span class="num">✓</span>Fin du module</h2><div class="encadre rendre"><ul><li>la <a href="Module2_Fiche.pdf" target="_blank">fiche-réponse du module 2</a>, complétée à la main (une fiche par groupe) ;</li><li>le programme <code>M2_Inverse</code> : déposez le fichier <code>.ino</code> sur Classroom ;</li></ul></div><div class="encadre bonus"><p>Écrivez un <b>compteur d’appuis</b> : à chaque nouvel appui sur le bouton, le moniteur série affiche
+« Appui n° 1 », « Appui n° 2 »… Un appui long ne doit compter qu’une fois. Indice : mémorisez l’état précédent du
+bouton dans une variable et comptez seulement quand on passe de « relâché » à « enfoncé ».</p></div></section>
+<div class="pied"><a class="btn contour" href="Module1.html">← Module 1</a><a class="btn contour" href="Module2.pdf" target="_blank">Version PDF</a><a class="btn contour" href="Module2_Fiche.pdf" target="_blank">Fiche-réponse (PDF)</a><a class="btn" href="Module3.html">Module 3 →</a></div>
+
+</main>
+</body>
+</html>

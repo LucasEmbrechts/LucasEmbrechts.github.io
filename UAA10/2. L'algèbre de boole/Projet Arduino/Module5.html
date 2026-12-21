@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5 – Câbler l’afficheur complet</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arduino.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="surtitre">Projet afficheur 7 segments · Arduino · Module 5 / 8</div>
+<h1>Câbler l’afficheur complet</h1>
+<p>Durée estimée : 60 à 75 min (séance de 90 minutes) · travail en groupe</p>
+<nav class="modules"><a href="Module1.html">Module 1</a><a href="Module2.html">Module 2</a><a href="Module3.html">Module 3</a><a href="Module4.html">Module 4</a><a href="Module5.html" class="actif">Module 5</a><a href="Module6.html">Module 6</a><a href="Module7.html">Module 7</a><a href="Module8.html">Module 8</a></nav>
+</div></header>
+<main class="wrap">
+<div class="infos"><div class="carte"><h2>🎯 Objectifs</h2><ul><li>câbler les 7 segments selon l’affectation imposée</li><li>écrire un programme de test</li><li>vérifier chaque segment et corriger les erreurs de câblage</li></ul></div><div class="carte"><h2>🧰 Matériel</h2><ul><li>votre montage du module 4</li><li>6 résistances de la valeur calculée au module 4</li></ul></div></div>
+<section class="carte"><h2><span class="num">1</span>L’affectation des broches</h2>
+<p>Tous les groupes utilisent les mêmes broches, imposées par l’énoncé :</p>
+<table>
+<tr><th>Segment</th><th>Broche de l’afficheur</th><th>Broche de l’Arduino</th></tr>
+<tr><td>A</td><td>7</td><td>D6</td></tr><tr><td>B</td><td>6</td><td>D7</td></tr>
+<tr><td>C</td><td>4</td><td>D8</td></tr><tr><td>D</td><td>2</td><td>D9</td></tr>
+<tr><td>E</td><td>1</td><td>D10</td></tr><tr><td>F</td><td>9</td><td>D11</td></tr>
+<tr><td>G</td><td>10</td><td>D12</td></tr><tr><td>commun</td><td>3 ou 8</td><td>GND</td></tr>
+</table></section><section class="carte"><h2><span class="num">2</span>Préparer le câblage</h2>
+<p>Le segment A est déjà câblé. Les 6 autres se câblent de la même façon : <b>broche de l’afficheur → résistance →
+ligne libre → fil → broche de l’Arduino</b>. Avant de brancher quoi que ce soit, préparez votre plan sur la
+fiche-réponse.</p>
+<ul>
+<li>Les segments E, D et C sont du côté gauche (colonne d) ; les segments G, F, A et B du côté droit (colonne h).</li>
+<li>À côté de l’afficheur, seuls les trous a à c (à gauche) et i à j (à droite) sont accessibles.</li>
+<li>Chaque résistance relie la ligne d’une broche de l’afficheur à une ligne <b>libre</b> (au-dessus ou en dessous de
+l’afficheur). Deux résistances ne peuvent jamais aboutir dans la même ligne.</li>
+<li>Une résistance couvre facilement 4 ou 5 lignes : écartez ses pattes plutôt que de la tordre.</li>
+</ul>
+<div class="encadre fiche"><p><b>Q1.</b> Complétez votre plan de câblage avant de brancher.</p></div><div class="encadre attention"><p>Débranchez le câble USB pendant le câblage. Vérifiez chaque résistance : ses deux pattes doivent être dans deux rangées différentes.</p></div></section><section class="carte"><h2><span class="num">3</span>Le programme de test</h2>
+<p>Écrivez un programme <code>M5_TestSegments</code> qui allume les segments <b>un par un</b>, dans l’ordre A, B, C, D,
+E, F, G, chacun pendant 500 ms, puis recommence.</p>
+<div class="encadre astuce"><p>Ici, et uniquement dans ce programme de test, vous pouvez ranger les broches dans un tableau et utiliser une boucle <code>for</code> :</p><pre>const int SEGMENTS[7] = {6, 7, 8, 9, 10, 11, 12};  // A, B, C, D, E, F, G</pre></div><div class="encadre resultat"><p>Les 7 segments s’allument l’un après l’autre, dans l’ordre A, B, C, D, E, F, G, sans en sauter un.</p></div><div class="encadre fiche"><p><b>Q2.</b> Résultat du test : cochez les segments qui s’allument au bon moment.</p><p><b>Q3.</b> Quels problèmes avez-vous rencontrés, et comment les avez-vous corrigés ?</p></div></section>
+<section class="carte"><h2><span class="num">✓</span>Fin du module</h2><div class="encadre rendre"><ul><li>la <a href="Module5_Fiche.pdf" target="_blank">fiche-réponse du module 5</a>, complétée à la main (une fiche par groupe) ;</li><li>le programme <code>M5_TestSegments</code> : déposez le fichier <code>.ino</code> sur Classroom ;</li></ul></div><div class="encadre bonus"><p>Écrivez une animation « serpent » : un seul segment allumé à la fois, qui fait le tour du chiffre
+(A, B, C, D, E, F, puis à nouveau A…), de plus en plus vite, puis de plus en plus lentement.</p></div></section>
+<div class="pied"><a class="btn contour" href="Module4.html">← Module 4</a><a class="btn contour" href="Module5.pdf" target="_blank">Version PDF</a><a class="btn contour" href="Module5_Fiche.pdf" target="_blank">Fiche-réponse (PDF)</a><a class="btn" href="Module6.html">Module 6 →</a></div>
+
+</main>
+</body>
+</html>

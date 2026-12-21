@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 8 – Le dossier et la démonstration</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arduino.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="surtitre">Projet afficheur 7 segments · Arduino · Module 8 / 8</div>
+<h1>Le dossier et la démonstration</h1>
+<p>Durée estimée : 60 à 75 min (séance de 90 minutes) · travail en groupe</p>
+<nav class="modules"><a href="Module1.html">Module 1</a><a href="Module2.html">Module 2</a><a href="Module3.html">Module 3</a><a href="Module4.html">Module 4</a><a href="Module5.html">Module 5</a><a href="Module6.html">Module 6</a><a href="Module7.html">Module 7</a><a href="Module8.html" class="actif">Module 8</a></nav>
+</div></header>
+<main class="wrap">
+<div class="infos"><div class="carte"><h2>🎯 Objectifs</h2><ul><li>compléter le dossier avec le schéma de câblage et le programme expliqué</li><li>préparer les fichiers à remettre</li><li>préparer la démonstration</li></ul></div><div class="carte"><h2>🧰 Matériel</h2><ul><li>votre montage terminé</li><li>votre dossier</li><li>l’énoncé (consignes de remise et grilles d’évaluation)</li></ul></div></div>
+<section class="carte"><h2><span class="num">1</span>Le schéma de câblage</h2>
+<p>Le dossier doit contenir un schéma de câblage du montage Arduino. Il doit montrer :</p>
+<ul>
+<li>l’Arduino Uno, avec les numéros des broches utilisées (D2 à D12 et GND) ;</li>
+<li>les 4 interrupteurs du DIP switch, chacun entre sa broche et le GND, avec la lettre du bit (w, x, y, z) ;</li>
+<li>les 7 résistances, avec leur valeur, et les segments A à G avec le numéro de leur broche sur l’afficheur ;</li>
+<li>la broche commune de l’afficheur reliée au GND.</li>
+</ul>
+<p>Un schéma électrique (avec des symboles) est attendu, pas une photo de la breadboard. Vous pouvez le dessiner à la
+main (proprement, à la règle) ou avec un logiciel.</p></section><section class="carte"><h2><span class="num">2</span>Le programme expliqué</h2>
+<p>Le dossier contient aussi le programme, expliqué :</p>
+<ul>
+<li>un commentaire au début du fichier : le but du programme, le matériel et l’affectation des broches ;</li>
+<li>un commentaire pour chaque étape : lecture des interrupteurs (et pourquoi on utilise <code>!</code>), calcul des
+segments, écriture des sorties ;</li>
+<li>le lien entre chaque ligne <code>bool a = …</code> et l’équation correspondante du dossier.</li>
+</ul>
+<div class="encadre fiche"><p><b>Q1.</b> Le schéma de câblage contient-il tous les éléments demandés ? Cochez.</p></div></section><section class="carte"><h2><span class="num">3</span>Les fichiers à remettre</h2>
+<p>Relisez les consignes de remise de l’énoncé (dossier, fichier <code>.circ</code> et fichier <code>.ino</code>,
+nomenclature et dates) et cochez la liste sur la fiche-réponse.</p>
+<div class="encadre fiche"><p><b>Q2.</b> Liste de remise : cochez.</p></div></section><section class="carte"><h2><span class="num">4</span>Préparer la démonstration</h2>
+<p>Lors de la démonstration, le professeur choisit des positions du DIP switch : l’afficheur doit montrer le bon
+symbole. Il peut aussi vous poser des questions sur votre montage et votre programme. Les deux membres du groupe
+doivent pouvoir répondre.</p>
+<p>Répétez la démonstration : un membre joue le rôle du professeur et pose les questions de la fiche, l’autre répond
+en montrant le montage ou le programme. Puis échangez les rôles.</p>
+<div class="encadre fiche"><p><b>Q3.</b> Préparez une réponse courte à chacune de ces questions :<br>a) Pourquoi chaque segment a-t-il une résistance ? Pourquoi 220 Ω ?<br>b) Pourquoi le programme utilise-t-il <code>!digitalRead(...)</code> ?<br>c) Pourquoi n’y a-t-il pas de résistance pour les interrupteurs ?<br>d) Que veut dire « cathode commune » ?<br>e) Montrez le lien entre une table de Karnaugh du dossier et la ligne du programme du même segment.</p></div><div class="encadre resultat"><p>Le dossier est complet, les fichiers sont prêts et les deux membres du groupe savent présenter le projet.</p></div></section>
+<section class="carte"><h2><span class="num">✓</span>Fin du module</h2><div class="encadre rendre"><ul><li>la <a href="Module8_Fiche.pdf" target="_blank">fiche-réponse du module 8</a>, complétée à la main (une fiche par groupe) ;</li></ul></div><div class="encadre bonus"><p>Écrivez un programme séparé <code>M8_Defilement</code> qui affiche automatiquement 0, 1, 2… jusqu’à F,
+un symbole par seconde, en réutilisant vos 7 équations. Les valeurs de <code>w</code>, <code>x</code>,
+<code>y</code> et <code>z</code> viennent alors d’un compteur et non du DIP switch (ce programme ne remplace pas le
+programme à remettre).</p></div></section>
+<div class="pied"><a class="btn contour" href="Module7.html">← Module 7</a><a class="btn contour" href="Module8.pdf" target="_blank">Version PDF</a><a class="btn contour" href="Module8_Fiche.pdf" target="_blank">Fiche-réponse (PDF)</a><span></span></div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4 – Allumer un segment</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arduino.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="surtitre">Projet afficheur 7 segments · Arduino · Module 4 / 8</div>
+<h1>Allumer un segment</h1>
+<p>Durée estimée : 55 à 70 min (séance de 90 minutes) · travail en groupe</p>
+<nav class="modules"><a href="Module1.html">Module 1</a><a href="Module2.html">Module 2</a><a href="Module3.html">Module 3</a><a href="Module4.html" class="actif">Module 4</a><a href="Module5.html">Module 5</a><a href="Module6.html">Module 6</a><a href="Module7.html">Module 7</a><a href="Module8.html">Module 8</a></nav>
+</div></header>
+<main class="wrap">
+<div class="infos"><div class="carte"><h2>🎯 Objectifs</h2><ul><li>expliquer pourquoi chaque segment a besoin d’une résistance</li><li>calculer la valeur de cette résistance avec la loi d’Ohm</li><li>lire la valeur d’une résistance grâce au code des couleurs</li><li>placer l’afficheur et allumer un premier segment</li></ul></div><div class="carte"><h2>🧰 Matériel</h2><ul><li>votre montage du module 3</li><li>l’afficheur 7 segments F5161AH</li><li>une résistance (à choisir)</li></ul></div></div>
+<section class="carte"><h2><span class="num">1</span>Pourquoi une résistance ?</h2>
+<p>Chaque segment de l’afficheur est une LED rouge. Une LED ne limite pas elle-même le courant qui la traverse :
+branchée directement sur une broche, elle laisse passer un courant trop fort, qui peut détruire le segment et la
+broche de l’Arduino. On place donc une résistance <b>en série</b> avec chaque segment.</p></section><section class="carte"><h2><span class="num">2</span>Calculer la résistance</h2>
+<p>Données de la fiche technique :</p>
+<table>
+<tr><th>Donnée</th><th>Valeur</th></tr>
+<tr><td>tension aux bornes de la LED allumée</td><td>2,1 V (± 0,3 V)</td></tr>
+<tr><td>courant maximal en continu</td><td>20 mA</td></tr>
+<tr><td>tension d’une broche de l’Arduino à HIGH</td><td>5 V</td></tr>
+</table>
+<figure><img src="img/resistance_calcul.png" alt="" style="max-width:620px;width:100%"></figure>
+<p>Les 5 V de la broche se partagent entre la résistance et la LED : la LED prend 2,1 V et la résistance reçoit le
+reste. Le courant I est le même dans la résistance et dans la LED. Utilisez la loi d’Ohm <b>U = R × I</b> et faites
+attention aux unités : 20 mA = 0,020 A.</p>
+<div class="encadre fiche"><p><b>Q1.</b> Calculez la tension aux bornes de la résistance.</p><p><b>Q2.</b> Calculez la résistance minimale pour que le courant ne dépasse pas 20 mA.</p><p><b>Q3.</b> Le kit contient des résistances de 220 Ω, 560 Ω, 1 kΩ, 4,7 kΩ, 10 kΩ, 1 MΩ et 10 MΩ. Laquelle choisissez-vous ? Justifiez.</p><p><b>Q4.</b> Calculez le courant qui traverse le segment avec la résistance choisie.</p><p><b>Q5.</b> La tension de la LED peut descendre jusqu’à 1,8 V. Vérifiez que la résistance choisie convient encore dans ce cas.</p></div></section><section class="carte"><h2><span class="num">3</span>Lire la valeur d’une résistance</h2>
+<p>Une résistance est trop petite pour qu’on y imprime sa valeur : celle-ci est indiquée par des anneaux de couleur.
+Tenez la résistance avec l’anneau isolé (plus écarté des autres, souvent doré ou marron) à droite, puis lisez les
+anneaux de gauche à droite :</p>
+<ul>
+<li><b>4 anneaux</b> : les 2 premiers anneaux donnent deux chiffres, le 3e donne le nombre de zéros à ajouter et le 4e
+la précision ;</li>
+<li><b>5 anneaux</b> : les 3 premiers anneaux donnent trois chiffres, le 4e donne le nombre de zéros et le 5e la
+précision.</li>
+</ul>
+<figure><img src="img/code_couleurs.png" alt="Le code des couleurs" style="max-width:520px;width:100%"><figcaption>Le code des couleurs</figcaption></figure>
+<p>Exemple : une résistance jaune, violet, rouge, doré. Jaune = 4 et violet = 7 donnent 47 ; rouge = 2 zéros. Sa
+valeur est donc 4&nbsp;700&nbsp;Ω, soit 4,7&nbsp;kΩ (« k » signifie × 1&nbsp;000 et « M » × 1&nbsp;000&nbsp;000).</p>
+<p>Le kit contient les résistances suivantes (selon le modèle, elles ont 4 ou 5 anneaux) :</p>
+<figure><img src="img/resistances_kit.png" alt="" style="max-width:560px;width:100%"></figure>
+<p>Une résistance n’a pas de sens de branchement : ses deux pattes sont équivalentes.</p>
+<div class="encadre fiche"><p><b>Q6.</b> Quelles sont les couleurs des anneaux de la résistance choisie ?</p></div></section><section class="carte"><h2><span class="num">4</span>Bien placer une résistance</h2>
+<p>Les deux pattes d’une résistance doivent être dans <b>deux rangées différentes</b>. Si elles sont dans la même
+rangée de 5 trous, la breadboard les relie déjà : le courant passe à côté de la résistance, et le segment n’est plus
+protégé.</p>
+<figure><img src="img/resistance_ok_ko.png" alt="" style="max-width:560px;width:100%"></figure></section><section class="carte"><h2><span class="num">5</span>Placer l’afficheur</h2>
+<p>L’afficheur F5161AH contient 8 LED : les 7 segments et le point (DP). Il est <b>à cathode commune</b> : les broches
+3 et 8 sont reliées à toutes les cathodes et se branchent au GND (une seule des deux suffit). Un segment s’allume
+quand sa broche reçoit <code>HIGH</code> à travers sa résistance.</p>
+<figure><img src="img/brochage_F5161AH.png" alt="Brochage du F5161AH (vu de face) : 1 à 5 en bas, 6 à 10 en haut" style="max-width:600px;width:100%"><figcaption>Brochage du F5161AH (vu de face) : 1 à 5 en bas, 6 à 10 en haut</figcaption></figure>
+<ul>
+<li>Placez l’afficheur <b>à cheval sur la rainure</b>, dans le haut de la breadboard, par exemple ses pattes 1 à 5 en
+d10 à d14 et ses pattes 10 à 6 en h10 à h14.</li>
+<li>Le boîtier est large : il recouvre les colonnes e, f et g. À côté de l’afficheur, seuls les trous <b>a à c</b>
+(à gauche) et <b>i et j</b> (à droite) restent accessibles.</li>
+<li>Reliez la broche commune 3 (ligne 12, côté gauche) au rail <b>−</b> de gauche, et ce rail à un GND.</li>
+</ul></section><section class="carte"><h2><span class="num">6</span>Allumer le segment A</h2>
+<p>Le segment A est commandé par la broche <b>D6</b> ; il correspond à la broche 7 de l’afficheur.</p>
+<figure><img src="img/segmentA_bb.png" alt="Le segment A : D6 → résistance → broche 7 de l’afficheur ; commun → GND" style="max-width:620px;width:100%"><figcaption>Le segment A : D6 → résistance → broche 7 de l’afficheur ; commun → GND</figcaption></figure>
+<ul>
+<li>La résistance relie la ligne de la broche 7 (j13) à une ligne libre (j17).</li>
+<li>Un fil relie cette ligne libre (g17) à la broche D6.</li>
+</ul>
+<p>Écrivez un programme <code>M4_SegmentA</code> qui fait clignoter le segment A (500 ms allumé, 500 ms éteint).</p>
+<div class="encadre resultat"><p>Le segment A (en haut du chiffre) clignote.</p></div><div class="encadre fiche"><p><b>Q7.</b> Débranchez le fil entre la broche commune 3 et le rail −. Que se passe-t-il ? Pourquoi ?</p></div></section>
+<section class="carte"><h2><span class="num">✓</span>Fin du module</h2><div class="encadre rendre"><ul><li>la <a href="Module4_Fiche.pdf" target="_blank">fiche-réponse du module 4</a>, complétée à la main (une fiche par groupe) ;</li><li>le programme <code>M4_SegmentA</code> : déposez le fichier <code>.ino</code> sur Classroom ;</li></ul></div><div class="encadre bonus"><p>Modifiez le programme pour que le segment A soit allumé <b>seulement quand l’interrupteur 1 (w) est sur
+ON</b>, sans utiliser de <code>if</code>.</p></div></section>
+<div class="pied"><a class="btn contour" href="Module3.html">← Module 3</a><a class="btn contour" href="Module4.pdf" target="_blank">Version PDF</a><a class="btn contour" href="Module4_Fiche.pdf" target="_blank">Fiche-réponse (PDF)</a><a class="btn" href="Module5.html">Module 5 →</a></div>
+
+</main>
+</body>
+</html>

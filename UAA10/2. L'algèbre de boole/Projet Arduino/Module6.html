@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6 – Des équations au programme</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arduino.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="surtitre">Projet afficheur 7 segments · Arduino · Module 6 / 8</div>
+<h1>Des équations au programme</h1>
+<p>Durée estimée : 55 à 75 min (séance de 90 minutes) · travail en groupe</p>
+<nav class="modules"><a href="Module1.html">Module 1</a><a href="Module2.html">Module 2</a><a href="Module3.html">Module 3</a><a href="Module4.html">Module 4</a><a href="Module5.html">Module 5</a><a href="Module6.html" class="actif">Module 6</a><a href="Module7.html">Module 7</a><a href="Module8.html">Module 8</a></nav>
+</div></header>
+<main class="wrap">
+<div class="infos"><div class="carte"><h2>🎯 Objectifs</h2><ul><li>traduire une équation logique en C avec <code>&amp;&amp;</code>, <code>||</code> et <code>!</code></li><li>écrire le programme complet de l’afficheur en respectant les contraintes de l’énoncé</li></ul></div><div class="carte"><h2>🧰 Matériel</h2><ul><li>votre montage complet (module 5)</li><li>votre dossier : table de vérité, tables de Karnaugh et équations</li></ul></div></div>
+<section class="carte"><h2><span class="num">1</span>De la notation logique au C</h2>
+<p>Les équations de votre dossier utilisent la notation de l’algèbre de Boole. En C, chaque opérateur a son
+équivalent :</p>
+<table>
+<tr><th>Algèbre de Boole</th><th>C</th><th>Exemple</th></tr>
+<tr><td>ET ∧</td><td><code>&amp;&amp;</code></td><td>w ∧ x → <code>w &amp;&amp; x</code></td></tr>
+<tr><td>OU ∨</td><td><code>||</code></td><td>w ∨ x → <code>w || x</code></td></tr>
+<tr><td>NON ¬</td><td><code>!</code></td><td>¬w → <code>!w</code></td></tr>
+</table>
+<p>Exemple (ce n’est pas un des segments) : S = (¬w ∧ x) ∨ (y ∧ ¬z) ∨ (w ∧ ¬x ∧ z) devient</p>
+<pre>bool s = (!w &amp;&amp; x) || (y &amp;&amp; !z) || (w &amp;&amp; !x &amp;&amp; z);</pre>
+<p>Gardez les parenthèses autour de chaque produit : le programme reste lisible et identique à l’équation.</p>
+<div class="encadre fiche"><p><b>Q1.</b> Traduisez en C : T = (w ∧ ¬y) ∨ (¬x ∧ y ∧ z) ∨ ¬(w ∨ z).</p></div></section><section class="carte"><h2><span class="num">2</span>La structure du programme</h2>
+<p>Le programme final <code>7Segments_Noms</code> suit trois étapes, à chaque tour de <code>loop()</code> :</p>
+<ol>
+<li><b>Lire</b> les 4 interrupteurs dans <code>w</code>, <code>x</code>, <code>y</code> et <code>z</code> (comme au module 3) ;</li>
+<li><b>Calculer</b> chaque segment avec son équation : <code>bool a = …;</code> jusqu’à <code>bool g = …;</code> ;</li>
+<li><b>Écrire</b> chaque segment sur sa broche : <code>digitalWrite(6, a);</code> …</li>
+</ol>
+<p>Dans <code>setup()</code>, configurez les broches 2 à 5 en <code>INPUT_PULLUP</code> et les broches 6 à 12 en
+<code>OUTPUT</code>. Donnez un nom à chaque broche avec des constantes (<code>const int PIN_A = 6;</code>…).</p></section><section class="carte"><h2><span class="num">3</span>Les contraintes de l’énoncé</h2>
+<p>Chaque segment doit être calculé avec l’équation logique trouvée grâce aux tables de Karnaugh. Pour calculer les
+segments, seuls les opérateurs <code>&amp;&amp;</code>, <code>||</code> et <code>!</code> et les variables
+<code>w</code>, <code>x</code>, <code>y</code> et <code>z</code> sont autorisés.</p>
+<p>Sont interdits : l’instruction <code>switch</code>, les tableaux de correspondance, les <code>if</code> qui testent
+les combinaisons des 4 interrupteurs pour choisir le chiffre à afficher, et le calcul du nombre à partir des 4 bits.</p></section><section class="carte"><h2><span class="num">4</span>Méthode conseillée</h2>
+<ol>
+<li>Écrivez d’abord la lecture des interrupteurs et le <b>seul segment A</b>. Téléversez et vérifiez avec la table de
+vérité : pour chaque position du DIP switch, le segment A doit être allumé exactement quand la colonne A vaut 1.</li>
+<li>Ajoutez ensuite les segments un par un, en testant après chaque ajout.</li>
+<li>Comparez chaque ligne du programme avec l’équation du dossier : elles doivent être identiques.</li>
+</ol>
+<div class="encadre resultat"><p>Le programme complet compile, et chaque position du DIP switch affiche un symbole.</p></div><div class="encadre fiche"><p><b>Q2.</b> Recopiez les 7 lignes qui calculent les segments.</p><p><b>Q3.</b> Pour la position 0000 (tous les interrupteurs sur OFF), quels segments doivent être allumés d’après la table de vérité ? Votre montage les allume-t-il ?</p></div></section>
+<section class="carte"><h2><span class="num">✓</span>Fin du module</h2><div class="encadre rendre"><ul><li>la <a href="Module6_Fiche.pdf" target="_blank">fiche-réponse du module 6</a>, complétée à la main (une fiche par groupe) ;</li><li>le programme <code>7Segments_Noms (première version)</code> : déposez le fichier <code>.ino</code> sur Classroom ;</li></ul></div><div class="encadre bonus"><p>Choisissez un segment et écrivez son équation sous forme de <b>produit de sommes</b>, en regroupant les 0
+de sa table de Karnaugh. Remplacez la ligne du programme par cette nouvelle équation : l’affichage doit rester
+identique pour les 16 positions.</p></div></section>
+<div class="pied"><a class="btn contour" href="Module5.html">← Module 5</a><a class="btn contour" href="Module6.pdf" target="_blank">Version PDF</a><a class="btn contour" href="Module6_Fiche.pdf" target="_blank">Fiche-réponse (PDF)</a><a class="btn" href="Module7.html">Module 7 →</a></div>
+
+</main>
+</body>
+</html>

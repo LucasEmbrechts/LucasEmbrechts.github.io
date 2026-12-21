@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1 – Prise en main de l’Arduino</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arduino.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="surtitre">Projet afficheur 7 segments · Arduino · Module 1 / 8</div>
+<h1>Prise en main de l’Arduino</h1>
+<p>Durée estimée : 60 à 75 min (séance de 90 minutes) · travail en groupe</p>
+<nav class="modules"><a href="Module1.html" class="actif">Module 1</a><a href="Module2.html">Module 2</a><a href="Module3.html">Module 3</a><a href="Module4.html">Module 4</a><a href="Module5.html">Module 5</a><a href="Module6.html">Module 6</a><a href="Module7.html">Module 7</a><a href="Module8.html">Module 8</a></nav>
+</div></header>
+<main class="wrap">
+<div class="infos"><div class="carte"><h2>🎯 Objectifs</h2><ul><li>reconnaître le matériel du kit et les broches de la carte Arduino Uno</li><li>écrire, vérifier et téléverser un programme avec l’Arduino IDE</li><li>comprendre le rôle de <code>setup()</code> et de <code>loop()</code></li><li>commander une sortie avec <code>pinMode</code>, <code>digitalWrite</code> et <code>delay</code></li></ul></div><div class="carte"><h2>🧰 Matériel</h2><ul><li>la carte Arduino Uno et son câble USB</li><li>un ordinateur avec l’Arduino IDE</li></ul></div></div>
+<section class="carte"><h2><span class="num">1</span>Le matériel du kit</h2>
+<p>Pendant tout le projet, chaque groupe utilise le même kit. Vérifiez qu’il contient les éléments suivants :</p>
+<div class="galerie">
+<figure><img src="img/arduino_uno.jpg" alt="1 carte Arduino Uno"><figcaption>1 carte Arduino Uno</figcaption></figure><figure><img src="img/cable_usb.jpg" alt="1 câble USB"><figcaption>1 câble USB</figcaption></figure><figure><img src="img/breadboard.jpg" alt="1 breadboard"><figcaption>1 breadboard</figcaption></figure><figure><img src="img/fils.jpg" alt="des fils de connexion"><figcaption>des fils de connexion</figcaption></figure><figure><img src="img/resistances.jpg" alt="des résistances"><figcaption>des résistances</figcaption></figure><figure><img src="img/dip_materiel.jpg" alt="1 DIP switch à 4 positions"><figcaption>1 DIP switch à 4 positions</figcaption></figure><figure><img src="img/afficheur.jpg" alt="1 afficheur 7 segments F5161AH"><figcaption>1 afficheur 7 segments F5161AH</figcaption></figure></div>
+<p>Les montages restent câblés d’une séance à l’autre : rangez toujours le kit sans débrancher les fils.</p></section><section class="carte"><h2><span class="num">2</span>Repérer les broches de la carte</h2>
+<p>Posez la carte devant vous et repérez :</p>
+<ul>
+<li>le côté marqué <b>DIGITAL</b> : les broches numériques <b>0 à 13</b>. Sur la carte, elles ne portent que leur
+numéro ; dans les documents, on les note D0 à D13 (« D2 » est la broche marquée « 2 »). Le signe « ~ » devant
+certains numéros ne sert pas dans ce projet ;</li>
+<li>les broches <b>GND</b> (la masse, le 0 V) : il y en a trois, toutes reliées entre elles ;</li>
+<li>de l’autre côté, les broches <b>5V</b>, <b>3.3V</b> et <b>A0 à A5</b> (ANALOG IN), qui ne servent pas dans ce projet ;</li>
+<li>la petite LED marquée <b>L</b>, soudée sur la carte et reliée à la broche 13 ;</li>
+<li>le bouton <b>RESET</b>, qui redémarre la carte.</li>
+</ul>
+<div class="encadre attention"><p>Les broches 0 et 1 servent à la communication avec l’ordinateur par le câble USB : ne les utilisez jamais dans ce projet.</p></div>
+<div class="encadre fiche"><p><b>Q1.</b> Combien de broches GND compte la carte ? Où se trouve la LED L par rapport à la broche 13 ?</p></div></section><section class="carte"><h2><span class="num">3</span>Le logiciel Arduino IDE</h2>
+<p>Le programme est écrit sur l’ordinateur, puis envoyé (« téléversé ») vers la carte avec l’<b>Arduino IDE</b>.</p>
+<ol>
+<li>Branchez la carte à l’ordinateur avec le câble USB : la LED <b>ON</b> s’allume.</li>
+<li>Ouvrez l’Arduino IDE. Dans le menu <b>Outils → Type de carte</b>, choisissez <b>Arduino Uno</b>.</li>
+<li>Dans le menu <b>Outils → Port</b>, choisissez le port où apparaît « Arduino Uno ».</li>
+<li>Le bouton <b>✓ Vérifier</b> compile le programme et signale les erreurs. Le bouton <b>→ Téléverser</b> le compile
+puis l’envoie vers la carte.</li>
+</ol>
+<div class="encadre astuce"><p>Enregistrez chaque programme dans votre dossier de groupe. L’Arduino IDE range chaque programme dans un dossier qui porte le même nom que le fichier <code>.ino</code>.</p></div></section><section class="carte"><h2><span class="num">4</span>La structure d’un programme Arduino</h2>
+<p>Un programme Arduino s’écrit en C : variables, conditions, boucles et opérateurs fonctionnent comme vous l’avez
+appris. La différence : il n’y a pas de <code>main()</code>. On écrit deux fonctions :</p>
+<pre>void setup() {
+  // exécutée une seule fois, au démarrage de la carte
+}
+
+void loop() {
+  // exécutée en boucle, sans fin, tant que la carte est alimentée
+}</pre>
+<p>Trois fonctions suffisent pour commencer :</p>
+<table>
+<tr><th>Fonction</th><th>Rôle</th></tr>
+<tr><td><code>pinMode(broche, OUTPUT)</code></td><td>configure une broche en sortie (dans <code>setup()</code>)</td></tr>
+<tr><td><code>digitalWrite(broche, HIGH)</code></td><td>met la sortie à 5 V (<code>HIGH</code> = 1) ; <code>LOW</code> la met à 0 V (0)</td></tr>
+<tr><td><code>delay(ms)</code></td><td>met le programme en pause pendant un nombre de millisecondes</td></tr>
+</table></section><section class="carte"><h2><span class="num">5</span>Premier programme : faire clignoter la LED L</h2>
+<p>Recopiez ce programme, enregistrez-le sous le nom <code>M1_Clignote</code>, puis cliquez sur <b>Téléverser</b>.
+Il n’y a rien à brancher : la LED utilisée est déjà sur la carte.</p>
+<pre>const int LED = 13;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED, HIGH);  // allume la LED
+  delay(500);               // attend 500 ms
+  digitalWrite(LED, LOW);   // éteint la LED
+  delay(500);
+}</pre>
+<p>Pendant le téléversement, la LED clignote rapidement ; ensuite, votre programme démarre.</p>
+<div class="encadre fiche"><p><b>Q2.</b> Pourquoi le <code>pinMode</code> est-il écrit dans <code>setup()</code> et pas dans <code>loop()</code> ?</p><p><b>Q3.</b> Combien de fois par seconde la LED clignote-t-elle avec ce programme ? Justifiez.</p><p><b>Q4.</b> Remplacez les deux <code>delay(500)</code> par <code>delay(50)</code>, puis par <code>delay(5)</code>. Qu’observez-vous dans chaque cas ? Comment l’expliquer ?</p></div></section><section class="carte"><h2><span class="num">6</span>À vous : le battement de cœur</h2>
+<p>Écrivez un nouveau programme <code>M1_Coeur</code> qui fait « battre » la LED L comme un cœur :</p>
+<ul><li>un flash de 100 ms, une pause de 150 ms ;</li><li>un deuxième flash de 100 ms ;</li><li>une pause de 650 ms, puis on recommence.</li></ul>
+<div class="encadre resultat"><p>La LED L bat comme un cœur, environ une fois par seconde.</p></div><div class="encadre fiche"><p><b>Q5.</b> Recopiez la fonction <code>loop()</code> de votre programme <code>M1_Coeur</code>.</p></div></section>
+<section class="carte"><h2><span class="num">✓</span>Fin du module</h2><div class="encadre rendre"><ul><li>la <a href="Module1_Fiche.pdf" target="_blank">fiche-réponse du module 1</a>, complétée à la main (une fiche par groupe) ;</li><li>le programme <code>M1_Coeur</code> : déposez le fichier <code>.ino</code> sur Classroom ;</li></ul></div><div class="encadre bonus"><p>Faites clignoter la LED L en <b>SOS</b> (code Morse) : trois signaux courts (200 ms), trois longs (600 ms),
+trois courts, puis une pause de 2 s. Entre deux signaux, la LED reste éteinte 200 ms. Essayez d’écrire deux fonctions
+<code>point()</code> et <code>trait()</code> pour éviter de répéter le code.</p></div></section>
+<div class="pied"><span></span><a class="btn contour" href="Module1.pdf" target="_blank">Version PDF</a><a class="btn contour" href="Module1_Fiche.pdf" target="_blank">Fiche-réponse (PDF)</a><a class="btn" href="Module2.html">Module 2 →</a></div>
+<p class="credits">Crédits des photos (Wikimedia Commons) : Arduino Uno, SparkFun Electronics (CC BY 2.0) ; breadboard, fils, câble USB et résistances, oomlout (CC BY-SA 2.0) ; intérieur de la breadboard, Guhuru (CC0) ; afficheur 7 segments, RetroEditor (CC BY-SA 4.0). Brochage du F5161AH : fiche technique du fabricant (Tinytronics).</p>
+</main>
+</body>
+</html>

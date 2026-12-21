@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3 – Lire le DIP switch</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arduino.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="surtitre">Projet afficheur 7 segments · Arduino · Module 3 / 8</div>
+<h1>Lire le DIP switch</h1>
+<p>Durée estimée : 50 à 65 min (séance de 90 minutes) · travail en groupe</p>
+<nav class="modules"><a href="Module1.html">Module 1</a><a href="Module2.html">Module 2</a><a href="Module3.html" class="actif">Module 3</a><a href="Module4.html">Module 4</a><a href="Module5.html">Module 5</a><a href="Module6.html">Module 6</a><a href="Module7.html">Module 7</a><a href="Module8.html">Module 8</a></nav>
+</div></header>
+<main class="wrap">
+<div class="infos"><div class="carte"><h2>🎯 Objectifs</h2><ul><li>câbler le DIP switch selon l’affectation imposée (D2 à D5)</li><li>lire les 4 interrupteurs et obtenir les bits w, x, y et z</li><li>vérifier le câblage grâce au moniteur série</li></ul></div><div class="carte"><h2>🧰 Matériel</h2><ul><li>votre montage du module 2</li><li>le DIP switch à 4 positions</li></ul></div></div>
+<section class="carte"><h2><span class="num">1</span>Retirer le bouton-poussoir</h2>
+<p>Débranchez le câble USB, puis retirez le bouton-poussoir et ses fils : la broche D2 sert maintenant à l’interrupteur 1
+du DIP switch. Gardez le fil entre le rail − de droite et le GND.</p></section><section class="carte"><h2><span class="num">2</span>Le DIP switch</h2>
+<p>Le DIP switch contient 4 petits interrupteurs, numérotés de 1 à 4. Chaque interrupteur relie les deux pattes qui se
+font face lorsqu’il est sur <b>ON</b>. Les 4 interrupteurs représentent les 4 bits du nombre à afficher :</p>
+<figure><img src="img/dip.png" alt="Interrupteur 1 = w (bit de poids fort), …, interrupteur 4 = z (bit de poids faible)" style="max-width:300px;width:100%"><figcaption>Interrupteur 1 = w (bit de poids fort), …, interrupteur 4 = z (bit de poids faible)</figcaption></figure>
+<p>Exemple : les interrupteurs 1, 3 et 4 sont sur ON et l’interrupteur 2 est sur OFF. On a donc w = 1, x = 0, y = 1
+et z = 1, soit 1011 en base 2, c’est-à-dire 11 : l’afficheur devra montrer « b ».</p></section><section class="carte"><h2><span class="num">3</span>Câbler le DIP switch</h2>
+<p>Placez le DIP switch <b>à cheval sur la rainure</b>, dans le bas de la breadboard (par exemple lignes 22 à 25) :
+le haut servira pour l’afficheur.</p>
+<figure><img src="img/dip_bb.png" alt="Le DIP switch câblé : chaque interrupteur entre sa broche et le GND" style="max-width:620px;width:100%"><figcaption>Le DIP switch câblé : chaque interrupteur entre sa broche et le GND</figcaption></figure>
+<ul>
+<li>Orientez-le comme sur le schéma : les numéros <b>1 à 4 de haut en bas</b> (1 en haut) et l’inscription
+<b>ON</b> à droite. Un interrupteur est sur ON quand son levier est poussé vers la droite.</li>
+<li>Côté gauche, chaque ligne est reliée à sa broche : interrupteur 1 (w) → <b>D2</b>, 2 (x) → <b>D3</b>,
+3 (y) → <b>D4</b>, 4 (z) → <b>D5</b>.</li>
+<li>Côté droit, chaque ligne est reliée au rail <b>−</b>, lui-même relié au GND.</li>
+<li>Comme pour le bouton, aucune résistance n’est nécessaire : on utilise <code>INPUT_PULLUP</code>.</li>
+</ul>
+<div class="encadre fiche"><p><b>Q1.</b> Pourquoi le DIP switch est-il placé à cheval sur la rainure ? Que se passerait-il s’il était placé entièrement dans les colonnes a à e ?</p></div></section><section class="carte"><h2><span class="num">4</span>Lire les 4 bits</h2>
+<p>Écrivez un programme <code>M3_LireDIP</code> qui :</p>
+<ol>
+<li>configure les broches 2 à 5 en <code>INPUT_PULLUP</code> et démarre le moniteur série ;</li>
+<li>lit les 4 interrupteurs dans quatre variables <code>bool</code> <code>w</code>, <code>x</code>, <code>y</code> et
+<code>z</code>, de façon qu’un interrupteur sur <b>ON</b> donne <b>1</b> ;</li>
+<li>affiche une ligne du type <code>w=1 x=0 y=1 z=1</code> toutes les 500 ms.</li>
+</ol>
+<p>Pour afficher plusieurs valeurs sur une même ligne, utilisez <code>Serial.print</code> (sans passage à la ligne),
+puis terminez par <code>Serial.println()</code> :</p>
+<pre>Serial.print("w=");
+Serial.print(w);
+Serial.print(" x=");
+// ...
+Serial.println();</pre><div class="encadre fiche"><p><b>Q2.</b> Comment avez-vous obtenu qu’un interrupteur sur ON donne 1 ? Recopiez la ligne qui lit <code>w</code>.</p></div><div class="encadre resultat"><p>Le moniteur série affiche les 4 bits, et chaque interrupteur mis sur ON fait passer le bon bit à 1.</p></div><div class="encadre fiche"><p><b>Q3.</b> Complétez le tableau en plaçant les interrupteurs comme indiqué.</p><p><b>Q4.</b> Un groupe obtient <code>w=1 x=1 y=1 z=1</code> quand tous les interrupteurs sont sur OFF. Quelle est l’erreur la plus probable ?</p></div></section>
+<section class="carte"><h2><span class="num">✓</span>Fin du module</h2><div class="encadre rendre"><ul><li>la <a href="Module3_Fiche.pdf" target="_blank">fiche-réponse du module 3</a>, complétée à la main (une fiche par groupe) ;</li><li>le programme <code>M3_LireDIP</code> : déposez le fichier <code>.ino</code> sur Classroom ;</li></ul></div><div class="encadre bonus"><p>Dans ce programme de test uniquement, affichez aussi le <b>nombre</b> en base 10 (de 0 à 15) et son
+<b>symbole</b> en base 16 (0 à 9 puis A à F).</p>
+<p><b>Attention :</b> ce calcul du nombre est autorisé ici pour tester, mais il est <b>interdit</b> dans le programme
+final, où chaque segment doit être calculé avec son équation logique.</p></div></section>
+<div class="pied"><a class="btn contour" href="Module2.html">← Module 2</a><a class="btn contour" href="Module3.pdf" target="_blank">Version PDF</a><a class="btn contour" href="Module3_Fiche.pdf" target="_blank">Fiche-réponse (PDF)</a><a class="btn" href="Module4.html">Module 4 →</a></div>
+
+</main>
+</body>
+</html>
